@@ -69,14 +69,19 @@ export const site = {
     ],
   },
 
+  /**
+   * Dados de contato reais (confirmados pelo cliente em 01/12/2026).
+   * Sem formulário com backend: o contato acontece por e-mail e WhatsApp diretos.
+   */
   contato: {
     titulo: 'Entre em contato',
     descricao:
       'Conte qual etapa do processo você quer montar ou ampliar e retornamos com a recomendação de equipamentos.',
-    // PLACEHOLDER: dados de contato reais pendentes do cliente
     email: 'contato@usicoco.com.br',
-    telefone: '',
-    whatsapp: '',
-    cidade: '',
+    whatsapp: {
+      label: '+55 85 98329-6683',
+      href: 'https://wa.me/5585983296683',
+    },
+    cidade: 'Fortaleza - CE',
   },
 } as const

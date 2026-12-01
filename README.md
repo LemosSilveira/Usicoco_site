@@ -42,5 +42,13 @@ Alias `@/` aponta para `src/`.
 Pendente da Fase 2, após o handoff de design: escolha entre CSS Modules e Tailwind, tokens de
 cor e tipografia, estilo dos componentes, responsividade e animações.
 
-Os textos em `src/content/` são placeholder institucional — exceto os nomes dos 4 produtos,
-que são reais. O envio do formulário de contato ainda não está ligado a nenhum backend.
+Os textos em `src/content/` são placeholder institucional — exceto os nomes dos 4 produtos e os
+dados de contato, que são reais.
+
+## Decisões do cliente
+
+- **Contato:** sem formulário com backend e sem serviço terceiro. O contato é por e-mail
+  (`contato@usicoco.com.br`) e WhatsApp (`https://wa.me/5585983296683`) diretos. Se a Fase 2
+  trouxer um formulário visual, os campos são só aparência — o CTA abre esses mesmos links.
+- **Deploy: Vercel.** Ainda não configurado — entra quando o site estiver pronto para publicar.
+  Não configurar GitHub Pages nem Netlify.

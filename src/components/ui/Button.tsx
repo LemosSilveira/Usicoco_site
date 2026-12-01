@@ -7,6 +7,8 @@ export interface ButtonProps {
   variant?: ButtonVariant
   /** Se informado, renderiza um <a> (usado nos CTAs de âncora) */
   href?: string
+  /** Abre o link em nova aba (WhatsApp e outros destinos externos) */
+  external?: boolean
   type?: 'button' | 'submit'
   onClick?: () => void
   className?: string
@@ -20,6 +22,7 @@ export function Button({
   children,
   variant = 'primario',
   href,
+  external = false,
   type = 'button',
   onClick,
   className,
@@ -28,7 +31,12 @@ export function Button({
 
   if (href) {
     return (
-      <a className={classes} href={href}>
+      <a
+        className={classes}
+        href={href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
         {children}
       </a>
     )
