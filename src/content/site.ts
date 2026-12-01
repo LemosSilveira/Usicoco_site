@@ -32,7 +32,7 @@ export const site = {
     // Aponta para a Linha (as máquinas), não para Produtos (as saídas do
     // processo): é a máquina que o comprador B2B vem buscar. Decisão do
     // cliente em 01/12/2026.
-    ctaPrimario: { label: 'Ver produtos', href: '#linha' },
+    ctaPrimario: { label: 'Ver as máquinas', href: '#linha' },
     ctaSecundario: { label: 'Falar com a Usicoco', href: '#contato' },
   },
 
