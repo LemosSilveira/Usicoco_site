@@ -18,7 +18,7 @@ export function Contato() {
       <p className="contato__descricao">{contato.descricao}</p>
 
       <div className="contato__acoes">
-        <Button href={contato.whatsapp.href} external>
+        <Button href={contato.whatsapp.href} variant="whatsapp" external>
           Chamar no WhatsApp
         </Button>
         <Button href={`mailto:${contato.email}`} variant="secundario">

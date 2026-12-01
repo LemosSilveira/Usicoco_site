@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type ButtonVariant = 'primario' | 'secundario'
+export type ButtonVariant = 'primario' | 'secundario' | 'whatsapp'
 
 export interface ButtonProps {
   children: ReactNode

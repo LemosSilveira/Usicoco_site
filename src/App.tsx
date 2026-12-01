@@ -5,6 +5,7 @@ import { useScrollSpy } from '@/hooks/useScrollSpy'
 import { Contato } from '@/sections/Contato'
 import { Diferenciais } from '@/sections/Diferenciais'
 import { Hero } from '@/sections/Hero'
+import { Linha } from '@/sections/Linha'
 import { Produtos } from '@/sections/Produtos'
 import { Sobre } from '@/sections/Sobre'
 
@@ -25,6 +26,7 @@ export default function App() {
       <main id="conteudo">
         <Hero />
         <Sobre />
+        <Linha />
         <Produtos />
         <Diferenciais />
         <Contato />

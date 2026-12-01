@@ -1,15 +1,12 @@
+/**
+ * Um produto — o material que sai do processo (pó, fibra, fardo).
+ * Não confundir com `Maquina`, que são os equipamentos da Linha.
+ */
 export interface Produto {
-  /** Usado como key de lista e como âncora/id quando necessário */
+  /** Usado como key de lista */
   id: string
   nome: string
-  /** Chamada curta, 1 linha — usada no card */
-  resumo: string
-  /** Descrição completa, 2-4 linhas */
+  /** Etapa da Linha que gera este produto (01 → 04) */
+  etapa: number
   descricao: string
-  /** Bullets de aplicação/capacidade mostrados no card */
-  destaques: string[]
-  /** URL resolvida pelo Vite (import do .webp em src/assets/fotos) */
-  imagem: string
-  /** Texto alternativo descritivo — obrigatório por acessibilidade */
-  imagemAlt: string
 }

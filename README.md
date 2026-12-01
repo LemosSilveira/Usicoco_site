@@ -25,10 +25,11 @@ npm run images        # regera os .webp a partir dos PNGs em src/assets/fotos
 src/
   components/layout/   Header, Footer, Container, Section
   components/ui/       Button, Card (genéricos)
-  sections/            Hero, Sobre, Produtos, ProdutoCard, Diferenciais, Contato
-  content/             conteúdo tipado (produtos.ts, site.ts) — sem CMS
-  types/               modelos de dados
+  sections/            Hero, Sobre, Linha, MaquinaCard, Produtos, ProdutoCard, Diferenciais, Contato
+  content/             conteúdo tipado (maquinas.ts, produtos.ts, site.ts) — sem CMS
+  types/               modelos de dados (maquina.ts, produto.ts)
   hooks/               useScrollSpy
+  utils/               helpers (formatarEtapa)
   assets/              fotos (.png fonte + .webp otimizado) e logos
   styles/base.css      reset e acessibilidade — sem decisões visuais ainda
 ```
@@ -42,8 +43,14 @@ Alias `@/` aponta para `src/`.
 Pendente da Fase 2, após o handoff de design: escolha entre CSS Modules e Tailwind, tokens de
 cor e tipografia, estilo dos componentes, responsividade e animações.
 
-Os textos em `src/content/` são placeholder institucional — exceto os nomes dos 4 produtos e os
-dados de contato, que são reais.
+**Linha vs. Produtos** — são coisas diferentes, não misturar:
+
+- **A Linha** (`content/maquinas.ts`) = as 4 **máquinas**, em sequência de processo 01 → 04.
+- **Produtos** (`content/produtos.ts`) = os 4 **materiais** que saem do processo (pó, fibra,
+  pó peneirado, fardo). Texto vindo direto do briefing do cliente — não reescrever.
+
+Os textos em `src/content/site.ts` (hero, sobre, diferenciais) são placeholder institucional.
+Os nomes das máquinas, o conteúdo de Produtos e os dados de contato são reais.
 
 ## Decisões do cliente
 

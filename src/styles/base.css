@@ -5,6 +5,18 @@
  * escolha entre CSS Modules e Tailwind.
  */
 
+:root {
+  /*
+   * Altura do header fixo. Token provisório: a Vitral define o valor real no
+   * design system da Fase 2 — quando isso acontecer, é só sobrescrever aqui
+   * (ou no arquivo de tokens dela), sem mexer em nenhum componente.
+   *
+   * Ao mudar este valor, alinhe também o `offset` do useScrollSpy (App.tsx),
+   * que usa a mesma distância como linha de leitura.
+   */
+  --altura-header: 5rem;
+}
+
 *,
 *::before,
 *::after {
@@ -31,8 +43,8 @@ html {
 }
 
 .section {
-  /* placeholder de offset; valor final definido com a altura real do header */
-  scroll-margin-top: 5rem;
+  /* offset da âncora = altura do header fixo, para a seção não ficar escondida */
+  scroll-margin-top: var(--altura-header, 5rem);
 }
 
 body {
@@ -82,6 +94,18 @@ a {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+/* Visível só para leitores de tela (ex.: o rótulo "Etapa" antes do número) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {

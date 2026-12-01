@@ -10,6 +10,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'sobre', label: 'Sobre' },
+  { id: 'linha', label: 'A Linha' },
   { id: 'produtos', label: 'Produtos' },
   { id: 'diferenciais', label: 'Diferenciais' },
   { id: 'contato', label: 'Contato' },

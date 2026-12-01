@@ -2,14 +2,16 @@ import { Section } from '@/components/layout/Section'
 import { produtos } from '@/content/produtos'
 import { ProdutoCard } from './ProdutoCard'
 
+/**
+ * Produtos: os 4 materiais que saem do processo, em grade.
+ * As máquinas que os produzem estão na seção Linha.
+ */
 export function Produtos() {
   return (
     <Section id="produtos" titulo="Produtos" className="produtos">
-      <p className="produtos__intro">
-        Equipamentos para cada etapa do beneficiamento da casca do coco.
-      </p>
+      <p className="produtos__intro">O que sai de cada etapa da linha.</p>
 
-      <ul className="produtos__lista">
+      <ul className="produtos__grade">
         {produtos.map((produto) => (
           <li key={produto.id}>
             <ProdutoCard produto={produto} />
