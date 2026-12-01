@@ -29,7 +29,10 @@ export const site = {
     titulo: 'Equipamentos para transformar a casca do coco em valor',
     subtitulo:
       'Projetamos e fabricamos máquinas para todas as etapas do beneficiamento do coco — do desfibramento à prensagem — com foco em rendimento, robustez e manutenção simples.',
-    ctaPrimario: { label: 'Ver produtos', href: '#produtos' },
+    // Aponta para a Linha (as máquinas), não para Produtos (as saídas do
+    // processo): é a máquina que o comprador B2B vem buscar. Decisão do
+    // cliente em 01/12/2026.
+    ctaPrimario: { label: 'Ver produtos', href: '#linha' },
     ctaSecundario: { label: 'Falar com a Usicoco', href: '#contato' },
   },
 
