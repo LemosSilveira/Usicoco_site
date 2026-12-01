@@ -55,7 +55,7 @@ Os nomes das máquinas, o conteúdo de Produtos e os dados de contato são reais
 ## Decisões do cliente
 
 - **Contato:** sem formulário com backend e sem serviço terceiro. O contato é por e-mail
-  (`contato@usicoco.com.br`) e WhatsApp (`https://wa.me/5585983296683`) diretos. Se a Fase 2
+  (`contato@usicoco.com.br`) e WhatsApp (`https://wa.me/5585989296683`) diretos. Se a Fase 2
   trouxer um formulário visual, os campos são só aparência — o CTA abre esses mesmos links.
 - **Deploy: Vercel.** Ainda não configurado — entra quando o site estiver pronto para publicar.
   Não configurar GitHub Pages nem Netlify.

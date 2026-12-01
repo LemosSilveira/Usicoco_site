@@ -74,7 +74,10 @@ export const site = {
   },
 
   /**
-   * Dados de contato reais (confirmados pelo cliente em 01/12/2026).
+   * Dados de contato reais, reconfirmados diretamente com o cliente em
+   * 01/12/2026 — o número de WhatsApp registrado antes estava errado.
+   * É o canal comercial principal da empresa: não alterar sem reconfirmar.
+   *
    * Sem formulário com backend: o contato acontece por e-mail e WhatsApp diretos.
    */
   contato: {
@@ -83,8 +86,8 @@ export const site = {
       'Conte qual etapa do processo você quer montar ou ampliar e retornamos com a recomendação de equipamentos.',
     email: 'contato@usicoco.com.br',
     whatsapp: {
-      label: '+55 85 98329-6683',
-      href: 'https://wa.me/5585983296683',
+      label: '+55 85 98929-6683',
+      href: 'https://wa.me/5585989296683',
     },
     cidade: 'Fortaleza - CE',
   },
