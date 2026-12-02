@@ -1,3 +1,4 @@
+import { BarraProgresso } from '@/components/layout/BarraProgresso'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { navItems } from '@/content/site'
@@ -21,6 +22,7 @@ export default function App() {
       </a>
 
       <Header activeId={activeId} />
+      <BarraProgresso />
 
       <main id="conteudo">
         <Hero />

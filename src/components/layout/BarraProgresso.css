@@ -1,0 +1,39 @@
+/*
+ * Barra de progresso de rolagem — do topo do Hero ao fim do Rodapé.
+ * Azul de sinalização, nunca amarelo: amarelo é reservado a CTA primário e
+ * numeração de etapa (regra do design system).
+ */
+
+.barra-progresso {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100vh;
+  background: var(--cor-borda-padrao);
+  z-index: 20; /* acima do header fixo (z-index 10) */
+  pointer-events: none;
+}
+
+.barra-progresso__preenchimento {
+  width: 100%;
+  height: 100%;
+  background: var(--cor-marca-azul-sinal);
+  transform: scaleY(var(--progresso, 0));
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barra-progresso__preenchimento {
+    transition: transform 80ms linear;
+  }
+}
+
+/* Numa faixa estreita o bloco de contato já tem CTAs perto da borda direita;
+ * a barra de 4px não compete com nada, mas reduz ainda mais a chance de
+ * colidir visualmente com qualquer conteúdo full-bleed no mobile. */
+@media (max-width: 1023px) {
+  .barra-progresso {
+    width: 3px;
+  }
+}

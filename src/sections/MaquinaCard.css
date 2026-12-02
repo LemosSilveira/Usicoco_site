@@ -1,0 +1,170 @@
+/*
+ * Card de Máquina — COMPONENT_SET 28:118 do Figma, 1280x420 (desktop).
+ *
+ * Tom=Azul/Esquerda (ímpar) e Tom=Tinta/Direita (par), alternando. O DOM
+ * mantém sempre Mídia primeiro, Conteúdo depois — a ordem visual troca via
+ * `flex-direction`, não via reordenação de elementos, para a ordem de
+ * leitura/foco ficar previsível independente do lado.
+ */
+
+.maquina-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-9);
+  width: 100%;
+  height: 420px;
+}
+
+.maquina-card--impar {
+  /* Tom = Azul, Posição = Esquerda: Mídia (1º no DOM) fica à esquerda */
+  flex-direction: row;
+}
+
+.maquina-card--par {
+  /* Tom = Tinta, Posição = Direita: Mídia (1º no DOM) vai pro fim, à direita */
+  flex-direction: row-reverse;
+}
+
+/* ---- Mídia ---- */
+
+.maquina-card__midia {
+  position: relative;
+  flex: 0 0 560px;
+  align-self: stretch;
+}
+
+.maquina-card--impar .maquina-card__midia {
+  background: var(--cor-marca-azul-profundo);
+}
+
+/* Tom=Tinta é a MESMA cor de --cor-fundo-superficie — nunca usar essa cor
+ * como fundo de uma seção que contenha um card Tinta, ou o bloco some. */
+.maquina-card--par .maquina-card__midia {
+  background: var(--cor-fundo-superficie);
+}
+
+/* Numeral vazado (contorno, sem preenchimento) — amarra a sequência 01→04.
+ * Fica no lado OPOSTO ao sangramento da foto, senão desaparece atrás dela. */
+.maquina-card__numeral {
+  position: absolute;
+  top: -34px;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--cor-texto-primario);
+  pointer-events: none;
+  user-select: none;
+}
+
+.maquina-card--impar .maquina-card__numeral {
+  right: 18px;
+}
+
+.maquina-card--par .maquina-card__numeral {
+  left: -4px;
+}
+
+/* Foto: recorte PNG que sangra 70px pra fora do bloco de cor.
+ * object-fit:contain preserva a proporção do recorte original. */
+.maquina-card__foto {
+  position: absolute;
+  top: -10px;
+  width: 420px;
+  height: 440px;
+  object-fit: contain;
+  filter: drop-shadow(var(--sombra-maquina));
+  pointer-events: none;
+}
+
+.maquina-card--impar .maquina-card__foto {
+  left: -70px;
+}
+
+.maquina-card--par .maquina-card__foto {
+  right: -70px;
+}
+
+/* ---- Conteúdo ---- */
+
+.maquina-card__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.maquina-card__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.maquina-card__descricao {
+  color: var(--cor-texto-secundario);
+}
+
+.maquina-card__saida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-5);
+  margin: 0;
+}
+
+.maquina-card__saida-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  color: var(--cor-marca-verde);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.maquina-card__saida-icone {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/*
+ * FALLBACK MOBILE — a spec de 375 (Card de Máquina · Compacto, 65:114) ainda
+ * não foi implementada. Isto só evita que o card de 1280 quebre em telas
+ * estreitas: empilha mídia em cima e reduz o sangramento, sem reproduzir a
+ * composição exata do compacto.
+ */
+@media (max-width: 1023px) {
+  .maquina-card,
+  .maquina-card--par {
+    flex-direction: column;
+    height: auto;
+    gap: var(--espaco-5);
+  }
+
+  .maquina-card__midia {
+    flex-basis: auto;
+    align-self: stretch;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+  }
+
+  .maquina-card__numeral {
+    font-size: 96px;
+    line-height: 72px;
+    -webkit-text-stroke-width: 2px;
+  }
+
+  .maquina-card--impar .maquina-card__numeral,
+  .maquina-card--par .maquina-card__numeral {
+    right: var(--espaco-4);
+    left: auto;
+    top: var(--espaco-4);
+  }
+
+  .maquina-card__foto {
+    left: 50% !important;
+    right: auto !important;
+    top: 50%;
+    width: 280px;
+    height: 260px;
+    transform: translate(-50%, -50%);
+  }
+}

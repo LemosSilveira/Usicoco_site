@@ -1,0 +1,92 @@
+/*
+ * A Linha — cabeçalho normal + slide horizontal "preso" (pinned scroll).
+ *
+ * Fora do pin, o layout é em fluxo normal de documento. Dentro do pin
+ * (`[data-ativo="true"]`, aplicado só em desktop sem prefers-reduced-motion
+ * — ver usePinnedHorizontalScroll), um wrapper alto converte rolagem vertical
+ * em deslocamento horizontal via JS, com um contêiner sticky que fica preso
+ * na tela enquanto isso acontece.
+ *
+ * Sem `[data-ativo="true"]` (mobile ou prefers-reduced-motion: reduce), os
+ * 4 cards caem para uma lista vertical normal, sem sticky, sem clipping.
+ */
+
+.linha {
+  padding-top: var(--espaco-13);
+  padding-bottom: var(--espaco-13);
+}
+
+.linha__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-11);
+}
+
+.linha__eyebrow {
+  color: var(--cor-texto-link);
+  text-transform: uppercase;
+}
+
+.linha__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.linha__intro {
+  max-width: var(--largura-texto);
+  color: var(--cor-texto-secundario);
+}
+
+/* ---- Modo pinned (desktop, sem prefers-reduced-motion) ---- */
+
+.linha__pin-wrapper[data-ativo='true'] {
+  height: calc(var(--paineis) * (100vh - var(--altura-header)));
+}
+
+.linha__pin-wrapper[data-ativo='true'] .linha__pin-sticky {
+  position: sticky;
+  top: var(--altura-header);
+  height: calc(100vh - var(--altura-header));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.linha__pin-wrapper[data-ativo='true'] .linha__trilho {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  will-change: transform;
+}
+
+.linha__pin-wrapper[data-ativo='true'] .linha__painel {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* ---- Fallback: lista vertical normal ---- */
+
+.linha__pin-wrapper[data-ativo='false'] .linha__trilho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-13);
+  margin: 0;
+}
+
+.linha__pin-wrapper[data-ativo='false'] .linha__painel {
+  width: 100%;
+}
+
+/* Fallback mobile adicional: reduz o respiro vertical entre cards empilhados,
+ * já que o Card de Máquina também encolhe (ver MaquinaCard.css). */
+@media (max-width: 1023px) {
+  .linha {
+    padding-top: var(--espaco-11);
+    padding-bottom: var(--espaco-11);
+  }
+
+  .linha__pin-wrapper[data-ativo='false'] .linha__trilho {
+    gap: var(--espaco-9);
+  }
+}

@@ -8,10 +8,10 @@ import prensaImg from '@/assets/fotos/prensa.webp'
 /**
  * A Linha: as 4 máquinas na sequência do processo.
  *
- * As descrições foram reescritas a partir do briefing do cliente (o mesmo que
- * define as saídas em content/produtos.ts) — não são texto de marketing.
- * Os "destaques" que existiam aqui antes eram invenção minha e foram removidos
- * a pedido do cliente e da Vitral.
+ * Descrição e `saida` são texto EXATO do Figma (frame Home, seção "A Linha",
+ * nós 46:44/68/92/116) — não parafrasear. Note que o rótulo de saída da
+ * Etapa 02 é "FIBRA LIMPA", não "Fibra de coco" como em content/produtos.ts:
+ * é intencional, rótulo de chip ≠ nome do produto.
  */
 export const maquinas: Maquina[] = [
   {
@@ -19,7 +19,8 @@ export const maquinas: Maquina[] = [
     etapa: 1,
     nome: 'Desfibrador de Cascas',
     descricao:
-      'Abre a casca seca do coco e a desfibra, separando o material em pó e fibra. É a primeira etapa do processo.',
+      'Dilacera as cascas de coco seco e abre a linha, produzindo o pó da casca de coco e a fibra de coco.',
+    saida: ['Pó da casca', 'Fibra de coco'],
     imagem: desfibradorImg,
     imagemAlt: 'Desfibrador de cascas de coco da Usicoco visto de frente',
   },
@@ -28,7 +29,8 @@ export const maquinas: Maquina[] = [
     etapa: 2,
     nome: 'Classificador de Fibras de Coco',
     descricao:
-      'Remove o pó e os grumos que saem junto da fibra no desfibramento, entregando a fibra limpa.',
+      'Melhora a qualidade da fibra que vem do desfibrador, retirando o pó e os grumos remanescentes da etapa anterior.',
+    saida: ['Fibra limpa'],
     imagem: classificadorImg,
     imagemAlt: 'Classificador de fibras de coco da Usicoco visto de frente',
   },
@@ -37,7 +39,8 @@ export const maquinas: Maquina[] = [
     etapa: 3,
     nome: 'Peneira Rotativa',
     descricao:
-      'Peneira o pó, separando a fração mais fina dos restos de fibra que ainda vêm misturados.',
+      'Separa o pó de coco mais fino dos restos de fibra e dos demais elementos do processo de extração, gerando pó peneirado de alta qualidade.',
+    saida: ['Pó peneirado'],
     imagem: peneiraImg,
     imagemAlt: 'Peneira rotativa para pó de coco da Usicoco',
   },
@@ -45,8 +48,8 @@ export const maquinas: Maquina[] = [
     id: 'prensa-enfardadeira',
     etapa: 4,
     nome: 'Prensa Enfardadeira',
-    descricao:
-      'Prensa a fibra em fardos de aproximadamente 90 kg, reduzindo o volume para transporte e armazenagem.',
+    descricao: 'Prensa a fibra de coco em fardos de aproximadamente 90 kg.',
+    saida: ['Fardos de ~90 kg'],
     imagem: prensaImg,
     imagemAlt: 'Prensa enfardadeira de fibra de coco da Usicoco',
   },
