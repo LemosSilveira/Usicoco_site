@@ -3,18 +3,17 @@
  * Grade de 4 colunas. Eixo verde: é a seção onde a cor de sustentabilidade
  * aparece no eyebrow, junto com o Selo da seção Sobre.
  *
- * Fundo da SEÇÃO: no desktop congelado, é a MESMA cor do Card de Produto
- * (fundo-superficie) — confirmado direto no fill do frame 52:113, não é erro
- * meu. O handoff lista isso como pendência aberta (card e seção com fundo
- * idêntico, só o border separa), ainda sem decisão do cliente/Vitral para o
- * desktop — então reproduzo fielmente em vez de "consertar" por conta
- * própria. No mobile a Vitral já decidiu diferente (fundo-base), replicado
- * no media query abaixo.
+ * Fundo da SEÇÃO: o desktop congelado usa a MESMA cor do Card de Produto
+ * (fundo-superficie), deixando card e seção indistinguíveis a não ser pelo
+ * border (contraste 1.34:1, quase imperceptível). Pendência resolvida por
+ * decisão do cliente em 02/12/2026: estender ao desktop o ajuste que a
+ * Vitral já tinha aplicado só no mobile (seção usa fundo-base nos dois
+ * breakpoints; o card continua fundo-superficie e passa a se destacar).
  */
 
 .produtos {
   padding-block: var(--espaco-13);
-  background: var(--cor-fundo-superficie);
+  background: var(--cor-fundo-base);
 }
 
 .produtos__cabecalho {
@@ -49,9 +48,6 @@
 @media (max-width: 1023px) {
   .produtos {
     padding-block: var(--espaco-11);
-    /* ajuste que a Vitral já aplicou no mobile (handoff, seção 8): aqui o
-     * card continua fundo-superficie e LÊ como elevado sobre a seção */
-    background: var(--cor-fundo-base);
   }
 
   .produtos__grade {
