@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
 
+/** Altura do header fixo, lida do token `--altura-header` (ver styles/tokens.css). */
+function lerAlturaHeader(): number {
+  const valor = getComputedStyle(document.documentElement).getPropertyValue('--altura-header')
+  const px = Number.parseFloat(valor)
+  return Number.isFinite(px) ? px : 80
+}
+
 /**
  * Observa as <section> cujos ids forem passados e devolve o id da seção
  * atualmente em foco, para destacar o item ativo da navegação.
@@ -11,10 +18,12 @@ import { useEffect, useState } from 'react'
  * linha de leitura, com o fim da página sempre ativando a última seção.
  *
  * @param ids ids das seções, na ordem da página (precisa ser estável entre renders)
- * @param offset distância do topo da viewport que conta como "linha de leitura",
- *               tipicamente a altura do header fixo
+ * @param offset distância do topo da viewport que conta como "linha de leitura".
+ *               Por padrão lê o token `--altura-header`, de forma que o
+ *               scrollspy e o `scroll-margin-top` das âncoras nunca divirjam —
+ *               inclusive se o token mudar por breakpoint.
  */
-export function useScrollSpy(ids: string[], offset = 96): string {
+export function useScrollSpy(ids: string[], offset?: number): string {
   const [activeId, setActiveId] = useState<string>(ids[0] ?? '')
 
   useEffect(() => {
@@ -38,7 +47,7 @@ export function useScrollSpy(ids: string[], offset = 96): string {
         return
       }
 
-      const linhaDeLeitura = window.scrollY + offset
+      const linhaDeLeitura = window.scrollY + (offset ?? lerAlturaHeader())
       let atual = elementos[0].id
 
       for (const el of elementos) {

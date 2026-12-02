@@ -1,21 +1,8 @@
 /*
- * Base funcional apenas: reset, acessibilidade e comportamento de âncora.
- * NENHUMA decisão visual aqui (cores, tipografia, espaçamentos, grid) —
- * isso entra na Fase 2, depois do handoff de design da Vitral, junto com a
- * escolha entre CSS Modules e Tailwind.
+ * Reset, acessibilidade e comportamento de âncora.
+ * Os valores visuais vêm todos de tokens.css — não escrever cor, tamanho de
+ * fonte ou espaçamento cru aqui.
  */
-
-:root {
-  /*
-   * Altura do header fixo. Token provisório: a Vitral define o valor real no
-   * design system da Fase 2 — quando isso acontecer, é só sobrescrever aqui
-   * (ou no arquivo de tokens dela), sem mexer em nenhum componente.
-   *
-   * Ao mudar este valor, alinhe também o `offset` do useScrollSpy (App.tsx),
-   * que usa a mesma distância como linha de leitura.
-   */
-  --altura-header: 5rem;
-}
 
 *,
 *::before,
@@ -44,13 +31,16 @@ html {
 
 .section {
   /* offset da âncora = altura do header fixo, para a seção não ficar escondida */
-  scroll-margin-top: var(--altura-header, 5rem);
+  scroll-margin-top: var(--altura-header);
 }
 
 body {
   min-height: 100vh;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  background: var(--cor-fundo-base);
+  color: var(--cor-texto-primario);
+  font-family: var(--fonte-corpo);
+  font-size: var(--fonte-base);
+  line-height: 27px;
   -webkit-font-smoothing: antialiased;
 }
 

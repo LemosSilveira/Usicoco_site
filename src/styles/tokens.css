@@ -1,0 +1,195 @@
+/*
+ * Design system "Linha Noturna" — tokens extraídos do Figma da Vitral
+ * (arquivo 2woGwzx3GVcQ5ysti2NFxJ, frame Home 35:3), direção aprovada pelo
+ * cliente em 01/12/2026.
+ *
+ * Esta é a única fonte de verdade de cor, espaço e tipografia. Componente
+ * nenhum deve ter valor cru: se faltar um token, pedir à Vitral em vez de
+ * inventar.
+ */
+
+:root {
+  /* ---- Cor: fundos ---- */
+  --cor-fundo-base: #0c1118; /* grafite, fundo da página */
+  --cor-fundo-superficie: #141c26;
+  --cor-fundo-superficie-alta: #1a2430;
+
+  /* ---- Cor: bordas ---- */
+  --cor-borda-padrao: #273340;
+  --cor-borda-forte: #3a4857;
+
+  /* ---- Cor: texto ---- */
+  --cor-texto-primario: #f2f4f7;
+  --cor-texto-secundario: #93a1b3;
+  /* AA garantido sobre fundo-base (5.46:1). NÃO trocar por #5b6778: reprova (3.3:1) */
+  --cor-texto-suave: #7e8b9c;
+  --cor-texto-link: #5ea8e5;
+
+  /* ---- Cor: marca ----
+   * amarelo: só CTA primário e numeral de etapa
+   * verde: só eixo sustentabilidade e seção Produtos
+   * azul-profundo: bloco que recebe foto de máquina (NUNCA o azul puro —
+   *   o azul da máquina some dentro dele)
+   */
+  --cor-marca-amarelo: #ffc20e;
+  --cor-marca-verde: #3fa45c;
+  --cor-marca-azul-profundo: #0e4f8a;
+
+  /* ---- Cor: ações ---- */
+  --cor-acao-primaria-fundo: #ffc20e;
+  --cor-acao-primaria-texto: #0c1118;
+  --cor-acao-secundaria-borda: #3a4857;
+  --cor-acao-secundaria-texto: #f2f4f7;
+  --cor-acao-whatsapp-fundo: #1b6fb8;
+  --cor-acao-whatsapp-texto: #ffffff;
+  --cor-acao-whatsapp-fundo-hover: #15558d; /* derivado: hover mais escuro */
+
+  /* ---- Cor: selos ---- */
+  --cor-selo-fundo-sustentavel: #0f2419;
+  --cor-selo-fundo-etapa: #2a2208;
+
+  /* ---- Espaço ---- */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 40px;
+  --espaco-8: 48px;
+  --espaco-9: 64px;
+  --espaco-10: 80px;
+  --espaco-11: 96px;
+  --espaco-12: 128px;
+  --espaco-13: 160px;
+
+  /* ---- Tipografia: famílias ---- */
+  --fonte-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --fonte-corpo: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  /* mono: só labels e numerais. NUNCA parágrafo. */
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---- Tipografia: tamanhos ---- */
+  --fonte-2xs: 10px;
+  --fonte-xs: 12px;
+  --fonte-sm: 14px;
+  --fonte-base: 16px;
+  --fonte-md: 18px;
+  --fonte-lg: 20px;
+  --fonte-xl: 32px;
+  --fonte-2xl: 48px;
+  --fonte-3xl: 64px;
+  --fonte-numeral: 230px;
+
+  /* ---- Geometria ----
+   * raio 0 em TUDO. A única exceção do sistema é o ponto do Selo,
+   * que usa --raio-completo.
+   */
+  --raio-0: 0;
+  --raio-completo: 999px;
+
+  /* Alvo mínimo de toque/clique em qualquer elemento interativo */
+  --alvo-minimo: 44px;
+
+  /* Altura real do header fixo (era 5rem provisório na Fase 1).
+   * O offset do useScrollSpy acompanha este valor — ver App.tsx. */
+  --altura-header: 80px;
+
+  /* ---- Efeito ---- */
+  --sombra-maquina: 0 30px 48px -10px rgba(0, 0, 0, 0.4);
+
+  /* ---- Layout ---- */
+  --largura-maxima: 1440px;
+  --respiro-lateral: var(--espaco-10);
+}
+
+/*
+ * Estilos de texto do design system.
+ * letter-spacing vem do Figma em %, convertido para `em` (independente do
+ * tamanho da fonte, que é como o Figma de fato aplica).
+ */
+
+.tipo-display-xl {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-3xl);
+  line-height: 66px;
+  letter-spacing: -0.03em;
+}
+
+.tipo-display-l {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-2xl);
+  line-height: 52px;
+  letter-spacing: -0.03em;
+}
+
+.tipo-h2 {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-xl);
+  line-height: 38px;
+  letter-spacing: -0.02em;
+}
+
+.tipo-h3 {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  font-size: var(--fonte-lg);
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.tipo-corpo-grande {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: var(--fonte-md);
+  line-height: 30px;
+}
+
+.tipo-corpo-base {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: var(--fonte-base);
+  line-height: 27px;
+}
+
+.tipo-corpo-pequeno {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: var(--fonte-sm);
+  line-height: 22px;
+}
+
+.tipo-botao {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-sm);
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.tipo-label-mono {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: var(--fonte-xs);
+  line-height: 16px;
+  letter-spacing: 0.1em;
+}
+
+.tipo-label-mono-pequeno {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: var(--fonte-2xs);
+  line-height: 14px;
+  letter-spacing: 0.1em;
+}
+
+.tipo-numeral-etapa {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-numeral);
+  line-height: 160px;
+  letter-spacing: -0.05em;
+}
