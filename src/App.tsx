@@ -3,7 +3,6 @@ import { Header } from '@/components/layout/Header'
 import { navItems } from '@/content/site'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
 import { Contato } from '@/sections/Contato'
-import { Diferenciais } from '@/sections/Diferenciais'
 import { Hero } from '@/sections/Hero'
 import { Linha } from '@/sections/Linha'
 import { Produtos } from '@/sections/Produtos'
@@ -28,7 +27,6 @@ export default function App() {
         <Sobre />
         <Linha />
         <Produtos />
-        <Diferenciais />
         <Contato />
       </main>
 

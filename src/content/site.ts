@@ -12,7 +12,6 @@ export const navItems: NavItem[] = [
   { id: 'sobre', label: 'Sobre' },
   { id: 'linha', label: 'A Linha' },
   { id: 'produtos', label: 'Produtos' },
-  { id: 'diferenciais', label: 'Diferenciais' },
   { id: 'contato', label: 'Contato' },
 ]
 
@@ -41,35 +40,6 @@ export const site = {
     paragrafos: [
       'A Usicoco desenvolve e fabrica equipamentos para o beneficiamento da casca do coco, atendendo produtores e indústrias que querem aproveitar integralmente a matéria-prima.',
       'Nossa linha cobre o processo completo: desfibramento, classificação da fibra, peneiramento do pó e prensagem para transporte — máquinas pensadas para operar em regime contínuo com manutenção acessível.',
-    ],
-  },
-
-  diferenciais: {
-    titulo: 'Por que a Usicoco',
-    itens: [
-      {
-        id: 'linha-completa',
-        titulo: 'Linha completa',
-        descricao:
-          'Do desfibrador à prensa, equipamentos que se integram no mesmo fluxo de produção.',
-      },
-      {
-        id: 'construcao-robusta',
-        titulo: 'Construção robusta',
-        descricao: 'Estruturas reforçadas, projetadas para o uso pesado do dia a dia na usina.',
-      },
-      {
-        id: 'manutencao-simples',
-        titulo: 'Manutenção simples',
-        descricao:
-          'Acesso facilitado aos componentes de desgaste e peças de reposição disponíveis.',
-      },
-      {
-        id: 'suporte-tecnico',
-        titulo: 'Suporte técnico',
-        descricao:
-          'Acompanhamento na instalação e orientação sobre a melhor configuração da linha.',
-      },
     ],
   },
 

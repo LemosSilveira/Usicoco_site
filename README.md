@@ -6,6 +6,14 @@ Site institucional da Usicoco — máquinas para o beneficiamento da fibra e do 
 
 Vite + React + TypeScript (strict). Single-page com navegação por âncoras, sem router.
 
+**As 5 seções da página**, nesta ordem: Hero · Sobre · A Linha · Produtos · Contato.
+Diferenciais foi cortada do escopo pelo cliente em 02/12/2026 — não existe no design
+aprovado e não deve ser reintroduzida sem nova decisão.
+
+O design system ("Linha Noturna") vive em `src/styles/tokens.css`, extraído do Figma.
+A spec completa das telas está em [`docs/handoff-design.md`](docs/handoff-design.md) —
+é a fonte de verdade; consultar antes de inventar qualquer valor visual.
+
 ## Comandos
 
 ```bash
@@ -25,7 +33,7 @@ npm run images        # regera os .webp a partir dos PNGs em src/assets/fotos
 src/
   components/layout/   Header, Footer, Container, Section
   components/ui/       Button, Card (genéricos)
-  sections/            Hero, Sobre, Linha, MaquinaCard, Produtos, ProdutoCard, Diferenciais, Contato
+  sections/            Hero, Sobre, Linha, MaquinaCard, Produtos, ProdutoCard, Contato
   content/             conteúdo tipado (maquinas.ts, produtos.ts, site.ts) — sem CMS
   types/               modelos de dados (maquina.ts, produto.ts)
   hooks/               useScrollSpy
@@ -49,7 +57,7 @@ cor e tipografia, estilo dos componentes, responsividade e animações.
 - **Produtos** (`content/produtos.ts`) = os 4 **materiais** que saem do processo (pó, fibra,
   pó peneirado, fardo). Texto vindo direto do briefing do cliente — não reescrever.
 
-Os textos em `src/content/site.ts` (hero, sobre, diferenciais) são placeholder institucional.
+Os textos em `src/content/site.ts` (hero, sobre) são placeholder institucional.
 Os nomes das máquinas, o conteúdo de Produtos e os dados de contato são reais.
 
 ## Decisões do cliente

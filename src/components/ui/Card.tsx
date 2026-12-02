@@ -13,7 +13,7 @@ export interface CardProps {
 }
 
 /**
- * Card genérico (máquina, produto, diferencial...). Só estrutura e slots.
+ * Card genérico (máquina, produto...). Só estrutura e slots.
  * O estilo entra na Fase 2, com os tokens da Vitral.
  */
 export function Card({
