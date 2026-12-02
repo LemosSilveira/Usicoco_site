@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import './Button.css'
 
 export type ButtonVariant = 'primario' | 'secundario' | 'whatsapp'
 

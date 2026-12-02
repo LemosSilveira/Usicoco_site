@@ -1,0 +1,75 @@
+/*
+ * Botão — COMPONENT_SET 25:20 do Figma, 3 variantes.
+ * Primário = amarelo, só uma vez por seção. Secundário = outline, apoio.
+ * WhatsApp = azul, exclusivo do contato.
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+
+  /* alvo mínimo de 44px garantido mesmo com rótulo curto */
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-3) var(--espaco-5);
+
+  border: 0;
+  border-radius: var(--raio-0);
+  text-decoration: none;
+  cursor: pointer;
+
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--fonte-sm);
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* Foco: borda de 2px por fora, sem deslocar o layout */
+.button:focus-visible {
+  outline: 2px solid var(--cor-estado-foco);
+  outline-offset: 2px;
+}
+
+.button--primario {
+  background: var(--cor-acao-primaria-fundo);
+  color: var(--cor-acao-primaria-texto);
+}
+
+.button--primario:hover {
+  background: var(--cor-acao-primaria-fundo-hover);
+}
+
+.button--secundario {
+  background: transparent;
+  border: 1.5px solid var(--cor-acao-secundaria-borda);
+  color: var(--cor-acao-secundaria-texto);
+}
+
+/* O Figma define o estado Hover do Secundário mas não expõe o token de fundo;
+ * usando superficie-alta (token existente) até a Vitral confirmar. */
+.button--secundario:hover {
+  background: var(--cor-fundo-superficie-alta);
+}
+
+.button--whatsapp {
+  background: var(--cor-acao-whatsapp-fundo);
+  color: var(--cor-acao-whatsapp-texto);
+}
+
+.button--whatsapp:hover {
+  background: var(--cor-acao-whatsapp-fundo-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

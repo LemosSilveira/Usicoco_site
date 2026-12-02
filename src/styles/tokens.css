@@ -11,8 +11,11 @@
 :root {
   /* ---- Cor: fundos ---- */
   --cor-fundo-base: #0c1118; /* grafite, fundo da página */
+  /* ATENÇÃO: superficie é a MESMA cor do Card de Máquina Tom=Tinta.
+   * Nunca usar como fundo de seção que contenha card Tinta — o bloco some. */
   --cor-fundo-superficie: #141c26;
   --cor-fundo-superficie-alta: #1a2430;
+  --cor-fundo-inverso: #f2f4f7;
 
   /* ---- Cor: bordas ---- */
   --cor-borda-padrao: #273340;
@@ -23,6 +26,7 @@
   --cor-texto-secundario: #93a1b3;
   /* AA garantido sobre fundo-base (5.46:1). NÃO trocar por #5b6778: reprova (3.3:1) */
   --cor-texto-suave: #7e8b9c;
+  --cor-texto-inverso: #0c1118;
   --cor-texto-link: #5ea8e5;
 
   /* ---- Cor: marca ----
@@ -33,22 +37,32 @@
    */
   --cor-marca-amarelo: #ffc20e;
   --cor-marca-verde: #3fa45c;
+  /* azul puro: NÃO usar em bloco que recebe foto de máquina — as máquinas são
+   * pintadas num azul médio (~#2176bd) e o recorte se dissolve. Use azul-profundo. */
+  --cor-marca-azul: #1b6fb8;
   --cor-marca-azul-profundo: #0e4f8a;
+  --cor-marca-azul-sinal: #5ea8e5;
 
   /* ---- Cor: ações ---- */
   --cor-acao-primaria-fundo: #ffc20e;
+  --cor-acao-primaria-fundo-hover: #d99f00;
   --cor-acao-primaria-texto: #0c1118;
   --cor-acao-secundaria-borda: #3a4857;
   --cor-acao-secundaria-texto: #f2f4f7;
   --cor-acao-whatsapp-fundo: #1b6fb8;
+  --cor-acao-whatsapp-fundo-hover: #0e4f8a;
   --cor-acao-whatsapp-texto: #ffffff;
-  --cor-acao-whatsapp-fundo-hover: #15558d; /* derivado: hover mais escuro */
 
-  /* ---- Cor: selos ---- */
+  /* ---- Cor: estado ---- */
+  --cor-estado-foco: #5ea8e5;
+
+  /* ---- Cor: selos (nunca mais de um selo por bloco) ---- */
   --cor-selo-fundo-sustentavel: #0f2419;
+  --cor-selo-fundo-tecnico: #101f2d;
   --cor-selo-fundo-etapa: #2a2208;
 
   /* ---- Espaço ---- */
+  --espaco-0: 0;
   --espaco-1: 4px;
   --espaco-2: 8px;
   --espaco-3: 12px;
@@ -95,11 +109,16 @@
    * O offset do useScrollSpy acompanha este valor — ver App.tsx. */
   --altura-header: 80px;
 
-  /* ---- Efeito ---- */
+  /* ---- Efeito ----
+   * A Sombra/Máquina é do RECORTE da máquina, nunca do bloco de cor.
+   * Alpha 0.40 (veio de 0.55, que manchava o bloco azul) — não aumentar. */
   --sombra-maquina: 0 30px 48px -10px rgba(0, 0, 0, 0.4);
+  --sombra-bloco: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
 
   /* ---- Layout ---- */
   --largura-maxima: 1440px;
+  --largura-conteudo: 1200px;
+  --largura-texto: 680px;
   --respiro-lateral: var(--espaco-10);
 }
 

@@ -1,0 +1,50 @@
+/*
+ * Selo — COMPONENT_SET 25:32 do Figma, 3 tons.
+ * Sustentável = verde (eixo sustentabilidade) · Técnico = azul (dado de
+ * operação) · Etapa = amarelo (numeração da linha).
+ * Nunca mais de um selo por bloco.
+ *
+ * Canto reto como todo o resto: verificado no Figma que o contêiner NÃO tem
+ * raio. O ponto de 7px é a única forma redonda do design system.
+ */
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid currentcolor;
+  border-radius: var(--raio-0);
+
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: var(--fonte-2xs);
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Única exceção ao raio 0 em todo o sistema */
+.selo__ponto {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: var(--raio-completo);
+  background: currentcolor;
+}
+
+.selo--sustentavel {
+  background: var(--cor-selo-fundo-sustentavel);
+  color: var(--cor-marca-verde);
+}
+
+.selo--tecnico {
+  background: var(--cor-selo-fundo-tecnico);
+  color: var(--cor-marca-azul-sinal);
+}
+
+.selo--etapa {
+  background: var(--cor-selo-fundo-etapa);
+  color: var(--cor-marca-amarelo);
+}
