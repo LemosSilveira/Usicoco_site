@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { navItems, site } from '@/content/site'
+import { Button } from '@/components/ui/Button'
+import { Icone } from '@/components/ui/Icone'
 import { Container } from './Container'
+import './Header.css'
 
 export interface HeaderProps {
   /** id da seção ativa, vindo do useScrollSpy */
@@ -8,8 +11,8 @@ export interface HeaderProps {
 }
 
 /**
- * Header fixo com navegação por âncora. Estado local apenas para o
- * menu mobile (aberto/fechado). Sem estilo final ainda.
+ * Header fixo de 80px com navegação por âncora e indicador amarelo na seção
+ * ativa. O estado local controla só o menu do fallback mobile.
  */
 export function Header({ activeId }: HeaderProps) {
   const [menuAberto, setMenuAberto] = useState(false)
@@ -18,7 +21,7 @@ export function Header({ activeId }: HeaderProps) {
     <header className="header">
       <Container className="header__inner">
         <a className="header__logo" href="#home" aria-label={`${site.nome} — início`}>
-          <img src={site.logo} alt="" width={120} height={40} />
+          <img src={site.logo} alt="" />
         </a>
 
         <button
@@ -28,7 +31,10 @@ export function Header({ activeId }: HeaderProps) {
           aria-controls="nav-principal"
           onClick={() => setMenuAberto((aberto) => !aberto)}
         >
-          {menuAberto ? 'Fechar menu' : 'Abrir menu'}
+          <Icone
+            nome={menuAberto ? 'fechar' : 'menu'}
+            titulo={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+          />
         </button>
 
         <nav
@@ -51,6 +57,10 @@ export function Header({ activeId }: HeaderProps) {
             ))}
           </ul>
         </nav>
+
+        <Button className="header__cta" variant="secundario" href="#contato">
+          Orçamento
+        </Button>
       </Container>
     </header>
   )

@@ -36,6 +36,8 @@ html {
 
 body {
   min-height: 100vh;
+  /* o header é fixo: o conteúdo começa abaixo dele */
+  padding-top: var(--altura-header);
   background: var(--cor-fundo-base);
   color: var(--cor-texto-primario);
   font-family: var(--fonte-corpo);

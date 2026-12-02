@@ -1,0 +1,181 @@
+/*
+ * Header — COMPONENT 30:41 do Figma, 1440x80.
+ * Altura ligada a --altura-header: o mesmo token alimenta o scroll-margin-top
+ * das seções e o offset do useScrollSpy.
+ *
+ * O CTA usa a variante Secundário de propósito: o amarelo é reservado ao CTA
+ * primário do hero, para não haver dois focos na mesma dobra.
+ */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+
+  height: var(--altura-header);
+  background: var(--cor-fundo-base);
+  border-bottom: 1px solid var(--cor-borda-padrao);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ---- Marca ---- */
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.header__logo:focus-visible {
+  outline: 2px solid var(--cor-estado-foco);
+  outline-offset: 4px;
+}
+
+.header__logo img {
+  height: 36px;
+  width: auto;
+}
+
+/* ---- Navegação ---- */
+
+.nav__lista {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-6);
+  margin: 0;
+}
+
+.nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-1);
+
+  /* alvo de 44px sem alterar o ritmo visual do header */
+  min-height: var(--alvo-minimo);
+  justify-content: center;
+
+  font-family: var(--fonte-corpo);
+  font-size: var(--fonte-sm);
+  line-height: 22px;
+  color: var(--cor-texto-secundario);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.nav__link:hover {
+  color: var(--cor-texto-primario);
+}
+
+.nav__link:focus-visible {
+  outline: 2px solid var(--cor-estado-foco);
+  outline-offset: 2px;
+}
+
+.nav__link--ativo {
+  color: var(--cor-texto-primario);
+}
+
+/* Indicador amarelo da seção ativa: reservado em todos os links para o texto
+ * não dançar 2px quando a seção ativa muda. */
+.nav__link::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: transparent;
+}
+
+.nav__link--ativo::after {
+  background: var(--cor-marca-amarelo);
+}
+
+/* ---- CTA e menu mobile ---- */
+
+.header__cta {
+  flex-shrink: 0;
+}
+
+/* O botão de menu só existe no fallback mobile — ver media query no fim */
+.header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio-0);
+  color: var(--cor-texto-primario);
+  cursor: pointer;
+}
+
+.header__toggle:focus-visible {
+  outline: 2px solid var(--cor-estado-foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__link {
+    transition: none;
+  }
+}
+
+/*
+ * FALLBACK MOBILE — o handoff da Vitral é só desktop 1440 por enquanto.
+ * Isto existe para a página não quebrar abaixo de 1024px, não é a versão
+ * mobile definitiva: ela vem quando o breakpoint 375 for entregue.
+ */
+@media (max-width: 1023px) {
+  .header__toggle {
+    display: flex;
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--altura-header);
+    left: 0;
+    right: 0;
+    display: none;
+    background: var(--cor-fundo-base);
+    border-bottom: 1px solid var(--cor-borda-padrao);
+  }
+
+  .nav--aberto {
+    display: block;
+  }
+
+  .nav__lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--espaco-3) var(--respiro-lateral) var(--espaco-5);
+  }
+
+  .nav__link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--espaco-3);
+  }
+
+  /* no empilhado o indicador vira uma barra lateral, não um sublinhado */
+  .nav__link::after {
+    width: 2px;
+    height: 20px;
+  }
+}

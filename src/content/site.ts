@@ -1,4 +1,6 @@
-import logoColor from '@/assets/logos/logo-color.svg'
+// O site é tema escuro: a variante branca é a legível aqui.
+// (A colorida só serviria sobre fundo claro.)
+import logoBranco from '@/assets/logos/logo-brancoNoPreto.svg'
 
 export interface NavItem {
   /** id da <section> correspondente — usado na âncora e no scrollspy */
@@ -10,7 +12,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'sobre', label: 'Sobre' },
-  { id: 'linha', label: 'A Linha' },
+  { id: 'linha', label: 'A linha' },
   { id: 'produtos', label: 'Produtos' },
   { id: 'contato', label: 'Contato' },
 ]
@@ -21,7 +23,7 @@ export const navItems: NavItem[] = [
  */
 export const site = {
   nome: 'Usicoco',
-  logo: logoColor,
+  logo: logoBranco,
   tagline: 'Máquinas para o beneficiamento da fibra e do pó de coco',
 
   hero: {

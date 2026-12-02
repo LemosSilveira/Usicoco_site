@@ -1,0 +1,18 @@
+/*
+ * Faixa de conteúdo: 1440 de largura máxima com 80px de respiro lateral,
+ * que é a régua do frame Home no Figma (conteúdo útil de 1280).
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: var(--respiro-lateral);
+}
+
+/* Fallback mobile — ver nota em Header.css */
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: var(--espaco-5);
+  }
+}
