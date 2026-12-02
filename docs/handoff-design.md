@@ -1,4 +1,4 @@
-# Handoff de Design — USICOCO, desktop 1440
+# Handoff de Design — USICOCO (desktop 1440 + mobile 375)
 
 > Fonte de verdade do design system e das telas. Extraído nó por nó do arquivo
 > Figma via Plugin API em 2026-12-02 — não reconstruído de memória.
@@ -14,8 +14,18 @@ Fundamentos/Tipografia (20:4) · Fundamentos/Espaçamento & Grid (20:5) · COMPO
 Botão (20:7) · Selo (20:8) · Card (20:9) · Card de Máquina (20:10) · Card de Produto (20:11) ·
 Header (20:12) · Rodapé (20:13) · Ícones (20:14) · Telas/Home (35:2)
 
-**Totais:** 88 variáveis em 6 coleções · 11 estilos de texto · 2 estilos de efeito ·
-15 componentes publicáveis · Home 1440×6026 com 5 seções + header e rodapé.
+**Totais:** 90 variáveis em 6 coleções · 12 estilos de texto · 2 estilos de efeito ·
+18 componentes publicáveis.
+
+**Telas** (as duas na página Telas/Home, lado a lado):
+
+| Breakpoint | Frame | Tamanho |
+| ---------- | ------------------- | --------- |
+| Desktop | `Home` `35:3` | 1440×6026 |
+| Mobile | `Home · 375` `66:189` | 375×7748 |
+
+5 seções + header e rodapé em cada. Seções 1–7 descrevem o desktop e o sistema compartilhado;
+a seção 8 descreve só o que muda no mobile.
 
 ---
 
@@ -86,6 +96,7 @@ Era `#5B6778` (3.3:1, reprovava AA). **Não voltar atrás:** `#7E8B9C` é o piso
 | fonte/corpo                                                             | "Inter"                                          | FONT_FAMILY |
 | fonte/mono                                                              | "IBM Plex Mono"                                  | FONT_FAMILY |
 | tamanho-fonte/3xl · 2xl · xl · lg · md · base · sm · xs · 2xs · numeral | 64 · 48 · 32 · 20 · 18 · 16 · 14 · 12 · 10 · 230 | FONT_SIZE   |
+| tamanho-fonte/numeral-compacto | 96 — par mobile do numeral (230) | FONT_SIZE |
 
 ### Estilos de texto (11)
 
@@ -104,6 +115,7 @@ Todos com `fontFamily` e `fontSize` ligados a variável.
 | Label/Mono Pequeno | IBM Plex Mono Medium | 10/14px            | +10%     |
 | Botao              | Space Grotesk Bold   | 14/20px            | −1%      |
 | Numeral/Etapa      | Space Grotesk Bold   | 230/160px          | −5%      |
+| Numeral/Etapa Compacto | Space Grotesk Bold | 96/72px | −5% |
 
 **Numeral/Etapa:** 230px vem do token `tamanho-fonte/numeral`, não hardcoded.
 Sobrescrever `fontSize` direto no nó desacopla o estilo de texto — já aconteceu uma vez.
@@ -118,8 +130,12 @@ Mexer no token, não no nó.
 `raio/0` 0 · `raio/completo` 999
 Linguagem visual é de canto reto. `raio/completo` só em pill (Selo, ponto do Selo).
 
-**Tamanho (4)** [WIDTH_HEIGHT]
-`largura/conteudo` 1200 · `largura/texto` 680 · `altura/header` 80 · `alvo/minimo` 44
+**Tamanho (5)** [WIDTH_HEIGHT]
+`largura/conteudo` 1200 · `largura/conteudo-mobile` 343 · `largura/texto` 680 ·
+`altura/header` 80 · `alvo/minimo` 44
+
+`largura/conteudo-mobile` 343 = 375 − 2× `espaco/4`. `altura/header` 80 é o mesmo nos dois
+breakpoints.
 
 `altura/header` 80 é o mesmo número que alimenta `--altura-header` no `base.css` e o offset
 do `useScrollSpy`. Hoje o CSS tem `5rem` = 80px: já casa, mas são duas fontes de verdade —
@@ -259,14 +275,80 @@ As 4 com foto aplicada (`scaleMode FIT`, `imageHash` presente), Sombra/Máquina 
 Produtos = os 4 materiais que saem do processo (`content/produtos.ts`).
 São coisas diferentes, não misturar.
 
-## 8. Pendências
+## 8. Breakpoint 375 (mobile) — frame `Home · 375` `66:189`, 375×7748
 
-1. **Diferenciais não existe na tela.** Busca por `/diferenc/i` na página Telas/Home: zero
-   resultados. O componente Card (`32:11`) está pronto e descrito como "usado em
-   Diferenciais", mas tem 0 instâncias. O README lista Diferenciais como seção e
-   `src/content/site.ts` tem o conteúdo. Ou a seção foi cortada do escopo e o Card sobra, ou
-   falta desenhar — **precisa de decisão do cliente**. Se for pra desenhar, é trabalho de
-   desktop, não de mobile.
+Gutter `espaco/4` (16px) em todas as seções; largura de conteúdo `largura/conteudo-mobile` 343.
+Nenhum token de cor foi alterado, nenhum valor hardcoded: gaps são `espaco/5`/`6`/`8`, alvo de
+toque é `alvo/minimo`, altura de header é `altura/header`.
+
+### Componentes novos (3)
+
+**Card de Máquina · Compacto** — COMPONENT_SET `65:114`, 4 variantes, 343×472 base
+- Tom: Azul | Tinta · Posição: Esquerda | Direita
+- Props: Título, Descrição, Numeral — **mesma API do desktop**
+- Mídia 343×260 em cima, Conteúdo empilhado embaixo, gap `espaco/5`
+- Foto 280×300, sangra 48px para um lado (conforme Posição) e 20px acima/abaixo
+- Numeral 96px, contorno **2px**, ancorado embaixo no lado oposto ao sangramento
+
+É **conjunto separado, não uma propriedade `Formato`** no `28:118`. Acrescentar a propriedade
+obrigaria o Figma a renomear as 8 variantes existentes, que têm 4 instâncias vivas no desktop
+congelado. A separação é reversível: quando o desktop descongelar, os dois conjuntos se fundem
+numa propriedade `Formato`. Está registrado na descrição do componente.
+
+Tom Amarelo e Verde **não** foram recriados no compacto — eram tons proibidos em A Linha, e
+recriá-los só repetiria a armadilha.
+
+**Header · Mobile** — COMPONENT `65:116`, 375×80
+**Rodapé · Mobile** — COMPONENT `65:154`, 375×555
+
+### O que muda por seção
+
+| Seção | Altura | Mudança |
+| --- | --- | --- |
+| Header | 80 | Nav de 5 links + CTA ORÇAMENTO saem; entra `Ícone/menu` 24:28 em alvo de toque 44×44. Sem indicador amarelo no header fechado. |
+| Hero | 1103 | Empilha (Conteúdo, depois visual). Título Display/XL → **Display/L**. 2 CTAs empilhados em largura total. Régua de prova perde os separadores verticais e vira 3 linhas. Visual 375×360 full-bleed, foto 320×392. |
+| Sobre | 1174 | Editorial deixa de ser 2 colunas e empilha (Título+Selo, depois Texto). Fatos deixa de ser 3 colunas e vira lista vertical, gap `espaco/6`. Corpo/Grande mantido no 1º parágrafo. |
+| A Linha | 2740 | 4 instâncias do Compacto, alternância igual ao desktop (01 Azul/Esq · 02 Tinta/Dir · 03 Azul/Esq · 04 Tinta/Dir). Alturas 499/537/526/472 (card hug). Fotos do desktop, `scaleMode FIT`, Sombra/Máquina no slot, "Instrução" oculta. |
+| Produtos | 1476 | Grade 4 → **1 coluna**, gap `espaco/5`, cards 343×246. Fundo da seção vai para `cor/fundo/base`. |
+| Contato | 620 | Título Display/XL → **Display/L**. 2 botões empilhados em largura total. |
+| Rodapé | 555 | Topo deixa de ser 3 colunas e empilha (Marca, Navegação, Contato), gap `espaco/6`. Botões em largura total. |
+
+### Decisões de mobile com motivo
+
+- **Fundo de A Linha é `cor/fundo/base` de propósito.** Tom=Tinta é `cor/fundo/superficie`;
+  superficie sobre superficie sumiria. **Não trocar.**
+- **Fundo de Produtos trocado para `cor/fundo/base`.** No desktop a seção e o Card de Produto
+  são os dois `cor/fundo/superficie` — card e fundo da mesma cor. Em 4 colunas passa; empilhado
+  em 1 coluna vira bloco único sem separação. No mobile os cards continuam `superficie` e leem
+  como elevados. Melhora o caso pior de contraste (5.47:1 contra 4.95:1).
+- **Produtos em 1 coluna, não 2.** A 2-up cada card fica com 165px e não carrega Titulo/H3
+  (20px) + descrição + rótulo de dado: o nome quebra em 3 linhas. Custo aceito: seção de 1476px.
+- **Display/XL → Display/L** em Hero e Contato: 64px estoura 343 (uma palavra por linha).
+- **Quebras de linha manuais removidas** do hero e do H2 do Sobre — o `\n` fixo do desktop
+  quebrava em lugar errado no mobile. Agora reflui.
+- **Numeral com contorno 2px, não 3px:** a 96px um traço de 3px fecha as contraformas do 0 e do 8.
+- **Sangramento vira vertical + um lado:** em 375 não existe área lateral para sangrar dos dois.
+- **Painel de menu aberto não foi desenhado** — é estado de navegação, não layout de página.
+  O header fechado está pronto.
+
+Swatches de Produtos continuam placeholder explícito no mobile. Nenhuma imagem de IA.
+
+## 9. Pendências e divergências
+
+1. **Diferenciais: CORTADA** (decisão do cliente, 2026-12-02). Não existe no Figma em nenhum
+   dos dois breakpoints e não será desenhada. O componente `Card` (`32:11`) fica na biblioteca
+   sem instâncias. **Pendência de código:** o README lista Diferenciais como seção e
+   `src/content/site.ts` ainda tem o conteúdo dela — precisa ser alinhado por quem mexe no
+   código, senão fica conteúdo órfão.
 2. **Swatches de Produtos:** placeholder até chegarem as fotos macro reais do cliente.
    Bloqueio de publicação, não polimento.
-3. **Mobile 375:** em andamento.
+3. **Divergência no desktop, não resolvida:** a descrição do componente Rodapé diz que o botão
+   de e-mail usa **Secundário**, mas a seção Contato do desktop usa **Primário** (o rodapé em si
+   usa Secundário). Ou a descrição está velha ou a seção está. O mobile espelhou a tela, não a
+   descrição. Precisa de decisão.
+4. **Produtos card-sobre-fundo-da-mesma-cor no desktop:** corrigido só no mobile (item 8).
+   Vale decidir se o desktop recebe o mesmo ajuste quando descongelar.
+5. **Artefato de captura, não defeito:** em alguns screenshots o texto em Space Grotesk aparece
+   acinzentado. O nó foi conferido — fill `#F2F4F7` ligado a `cor/texto/primario`, opacity 1, sem
+   efeito, ancestrais todos em opacity 1, idêntico ao nó equivalente do desktop. É rasterização
+   da fonte variável na captura. Nada a corrigir no arquivo.
