@@ -1,0 +1,60 @@
+/*
+ * Produtos — frame 52:113 do Figma, 1440x782.
+ * Grade de 4 colunas. Eixo verde: é a seção onde a cor de sustentabilidade
+ * aparece no eyebrow, junto com o Selo da seção Sobre.
+ *
+ * Fundo da SEÇÃO: no desktop congelado, é a MESMA cor do Card de Produto
+ * (fundo-superficie) — confirmado direto no fill do frame 52:113, não é erro
+ * meu. O handoff lista isso como pendência aberta (card e seção com fundo
+ * idêntico, só o border separa), ainda sem decisão do cliente/Vitral para o
+ * desktop — então reproduzo fielmente em vez de "consertar" por conta
+ * própria. No mobile a Vitral já decidiu diferente (fundo-base), replicado
+ * no media query abaixo.
+ */
+
+.produtos {
+  padding-block: var(--espaco-13);
+  background: var(--cor-fundo-superficie);
+}
+
+.produtos__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+  margin-bottom: var(--espaco-11);
+}
+
+.produtos__eyebrow {
+  color: var(--cor-marca-verde);
+  text-transform: uppercase;
+}
+
+.produtos__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.produtos__intro {
+  max-width: var(--largura-texto);
+  color: var(--cor-texto-secundario);
+}
+
+.produtos__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-5);
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .produtos {
+    padding-block: var(--espaco-11);
+    /* ajuste que a Vitral já aplicou no mobile (handoff, seção 8): aqui o
+     * card continua fundo-superficie e LÊ como elevado sobre a seção */
+    background: var(--cor-fundo-base);
+  }
+
+  .produtos__grade {
+    grid-template-columns: 1fr;
+  }
+}

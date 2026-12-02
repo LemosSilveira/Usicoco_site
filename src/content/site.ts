@@ -24,7 +24,6 @@ export const navItems: NavItem[] = [
 export const site = {
   nome: 'Usicoco',
   logo: logoBranco,
-  tagline: 'Máquinas para o beneficiamento da fibra e do pó de coco',
 
   /*
    * Copy real do Figma (frame Home 35:3), não mais placeholder.
@@ -81,7 +80,8 @@ export const site = {
    * Sem formulário com backend: o contato acontece por e-mail e WhatsApp diretos.
    */
   contato: {
-    titulo: 'Entre em contato',
+    eyebrow: 'Contato',
+    titulo: 'Fale com quem fabrica',
     descricao:
       'Conte qual etapa do processo você quer montar ou ampliar e retornamos com a recomendação de equipamentos.',
     email: 'contato@usicoco.com.br',
@@ -90,5 +90,25 @@ export const site = {
       href: 'https://wa.me/5585989296683',
     },
     cidade: 'Fortaleza - CE',
+  },
+
+  /**
+   * Rodapé: mesmos canais de contato de cima, o Figma só exibe tudo de novo
+   * no fim da página. Os labels de navegação são mais descritivos que os do
+   * header (que precisam caber num espaço apertado) — por isso não
+   * reaproveitam `navItems` diretamente.
+   */
+  rodape: {
+    tagline: 'Reciclando Soluções',
+    localizacao: 'Fortaleza · Ceará · Brasil',
+    navTitulo: 'Navegação',
+    navItens: [
+      { id: 'sobre', label: 'Sobre' },
+      { id: 'linha', label: 'A linha de produção' },
+      { id: 'produtos', label: 'Produtos' },
+      { id: 'contato', label: 'Contato' },
+    ],
+    contatoTitulo: 'Fale com a Usicoco',
+    copyrightSufixo: 'Fabricação de máquinas para processamento de cascas de coco',
   },
 } as const

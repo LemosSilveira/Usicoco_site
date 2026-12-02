@@ -1,0 +1,118 @@
+/*
+ * Rodapé — COMPONENT 31:2 do Figma, 1440x358.
+ * 3 colunas (Marca | Navegação | Contato) espalhadas com justify-between,
+ * divisor, e linha de copyright.
+ */
+
+.footer {
+  background: var(--cor-fundo-superficie);
+  border-top: 1px solid var(--cor-borda-padrao);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-8);
+  padding-top: var(--espaco-9);
+  padding-bottom: var(--espaco-6);
+}
+
+.footer__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-8);
+  width: 100%;
+}
+
+/* ---- Marca ---- */
+
+.footer__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+}
+
+/*
+ * ATENÇÃO (mesmo pendente sinalizado no Header): o Figma usa aqui um lockup
+ * HORIZONTAL (símbolo + wordmark como elementos separados, 40px de altura) e
+ * exibe "Reciclando Soluções" como texto independente abaixo. O asset local
+ * é o lockup EMPILHADO único (símbolo+wordmark+tagline), por isso a tagline
+ * abaixo pode duplicar visualmente o que já está (ilegível) dentro da
+ * imagem, até a Vitral entregar os 2 SVGs do lockup horizontal.
+ */
+.footer__logo {
+  height: 40px;
+  width: auto;
+}
+
+.footer__tagline {
+  color: var(--cor-marca-amarelo);
+  text-transform: uppercase;
+}
+
+.footer__localizacao {
+  color: var(--cor-texto-suave);
+}
+
+/* ---- Navegação e Contato ---- */
+
+.footer__nav,
+.footer__contato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-3);
+}
+
+.footer__coluna-titulo {
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+}
+
+.footer__nav-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin: 0;
+}
+
+.footer__nav-link {
+  /*
+   * O Figma desenha isto como link de texto corrido, sem alvo de 44px
+   * (diferente dos botões e da nav do header). Não force o alvo completo
+   * aqui — dobraria a altura da coluna e distorceria o ritmo vertical
+   * desenhado. Este padding dá folga extra de toque sem mudar o layout.
+   */
+  display: inline-block;
+  padding-block: var(--espaco-1);
+  color: var(--cor-texto-secundario);
+  text-decoration: none;
+}
+
+.footer__nav-link:hover {
+  color: var(--cor-texto-primario);
+}
+
+/* ---- Divisor e copyright ---- */
+
+.footer__divisor {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--cor-borda-padrao);
+}
+
+.footer__copy {
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 1023px) {
+  .footer__topo {
+    flex-direction: column;
+    gap: var(--espaco-6);
+  }
+}

@@ -6,7 +6,8 @@ export interface Produto {
   /** Usado como key de lista */
   id: string
   nome: string
-  /** Etapa da Linha que gera este produto (01 → 04) */
+  /** Etapa da Linha que gera este produto (01 → 04) — também gera o rótulo "Saída da etapa 0X" */
   etapa: number
+  /** Sem o prefixo "Saída da etapa 0X.": isso é rótulo próprio no card, derivado de `etapa` */
   descricao: string
 }

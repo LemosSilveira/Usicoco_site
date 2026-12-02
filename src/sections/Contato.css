@@ -1,0 +1,59 @@
+/*
+ * Contato — frame 53:129 do Figma, 1440x736.
+ * Régua amarela + eyebrow + título Display/XL + descrição + 2 canais + cidade.
+ * O rótulo dos botões É o e-mail e o telefone — sem lista repetida embaixo.
+ */
+
+.contato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-7);
+  padding: var(--espaco-13) var(--respiro-lateral);
+  background: var(--cor-fundo-base);
+}
+
+.contato__regua {
+  width: 120px;
+  height: 4px;
+  background: var(--cor-marca-amarelo);
+}
+
+.contato__eyebrow {
+  color: var(--cor-texto-link);
+  text-transform: uppercase;
+}
+
+.contato__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.contato__descricao {
+  max-width: var(--largura-texto);
+  color: var(--cor-texto-secundario);
+}
+
+.contato__canais {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: center;
+  padding-top: var(--espaco-3);
+}
+
+.contato__cidade {
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+  .contato {
+    padding: var(--espaco-11) var(--espaco-5);
+    gap: var(--espaco-5);
+  }
+
+  .contato__canais {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}

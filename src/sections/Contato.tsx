@@ -1,45 +1,37 @@
-import { Section } from '@/components/layout/Section'
 import { Button } from '@/components/ui/Button'
 import { site } from '@/content/site'
+import './Contato.css'
 
 /**
- * Contato por canais diretos — decisão do cliente (01/12/2026): sem formulário
- * com backend nem serviço terceiro. O contato acontece por e-mail e WhatsApp.
- *
- * Se a Vitral desenhar um "formulário" visual na Fase 2, ele entra aqui apenas
- * como aparência: os campos não enviam nada, o CTA continua abrindo estes
- * mesmos links.
+ * Contato por canais diretos — decisão do cliente (01/12/2026): sem
+ * formulário com backend nem serviço terceiro. O rótulo de cada botão É o
+ * e-mail e o telefone (o Figma não repete essa informação em outro lugar).
  */
 export function Contato() {
   const { contato } = site
 
   return (
-    <Section id="contato" titulo={contato.titulo} className="contato">
-      <p className="contato__descricao">{contato.descricao}</p>
+    <section id="contato" className="section contato" aria-labelledby="contato-titulo">
+      <div className="contato__regua" aria-hidden="true" />
 
-      <div className="contato__acoes">
-        <Button href={contato.whatsapp.href} variant="whatsapp" external>
-          Chamar no WhatsApp
+      <p className="contato__eyebrow tipo-label-mono">{contato.eyebrow}</p>
+
+      <h2 id="contato-titulo" className="contato__titulo tipo-display-xl">
+        {contato.titulo}
+      </h2>
+
+      <p className="contato__descricao tipo-corpo-grande">{contato.descricao}</p>
+
+      <div className="contato__canais">
+        <Button variant="secundario" href={`mailto:${contato.email}`}>
+          {contato.email}
         </Button>
-        <Button href={`mailto:${contato.email}`} variant="secundario">
-          Enviar e-mail
+        <Button variant="whatsapp" href={contato.whatsapp.href} external>
+          {contato.whatsapp.label}
         </Button>
       </div>
 
-      <address className="contato__dados">
-        <a className="contato__dado" href={`mailto:${contato.email}`}>
-          {contato.email}
-        </a>
-        <a
-          className="contato__dado"
-          href={contato.whatsapp.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {contato.whatsapp.label}
-        </a>
-        <span className="contato__dado">{contato.cidade}</span>
-      </address>
-    </Section>
+      <p className="contato__cidade tipo-label-mono-pequeno">{contato.cidade}</p>
+    </section>
   )
 }

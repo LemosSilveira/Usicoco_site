@@ -163,7 +163,8 @@
     left: 50% !important;
     right: auto !important;
     top: 50%;
-    width: 280px;
+    /* min() em vez de largura fixa: nunca vaza, mesmo em telas de 320px */
+    width: min(280px, 100%);
     height: 260px;
     transform: translate(-50%, -50%);
   }

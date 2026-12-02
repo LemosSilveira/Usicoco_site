@@ -82,9 +82,14 @@ a {
   color: inherit;
 }
 
-/* Foco visível preservado para navegação por teclado */
+/*
+ * Foco visível preservado para navegação por teclado, com a cor dedicada do
+ * design system (--cor-estado-foco), não `currentColor` — currentColor
+ * variaria conforme o elemento (amarelo no CTA, verde num selo...), o que
+ * tornaria o indicador de foco inconsistente pela página.
+ */
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--cor-estado-foco);
   outline-offset: 2px;
 }
 
@@ -100,15 +105,28 @@ a {
   border: 0;
 }
 
+/*
+ * Oculto como .sr-only até receber foco — técnica mais segura que
+ * `left: -9999px` (que pode inflar o scrollWidth da página em alguns casos).
+ */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  z-index: 100;
 }
 
 .skip-link:focus {
-  left: 0;
-  top: 0;
-  padding: 0.5rem 1rem;
-  background: #fff;
-  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: var(--espaco-2) var(--espaco-4);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background: var(--cor-fundo-inverso);
+  color: var(--cor-texto-inverso);
 }
