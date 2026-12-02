@@ -88,7 +88,7 @@ Tema escuro só. Formato: token → primitivo (= hex efetivo) [escopo]
 
 Era `#5B6778` (3.3:1, reprovava AA). **Não voltar atrás:** `#7E8B9C` é o piso do texto de apoio.
 
-## 3. Tipografia — coleção "Tipografia", modo "Valor" (13)
+## 3. Tipografia — coleção "Tipografia", modo "Valor" (14)
 
 | Token                                                                   | Valor                                            | Escopo      |
 | ----------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
@@ -98,7 +98,7 @@ Era `#5B6778` (3.3:1, reprovava AA). **Não voltar atrás:** `#7E8B9C` é o piso
 | tamanho-fonte/3xl · 2xl · xl · lg · md · base · sm · xs · 2xs · numeral | 64 · 48 · 32 · 20 · 18 · 16 · 14 · 12 · 10 · 230 | FONT_SIZE   |
 | tamanho-fonte/numeral-compacto | 96 — par mobile do numeral (230) | FONT_SIZE |
 
-### Estilos de texto (11)
+### Estilos de texto (12)
 
 Todos com `fontFamily` e `fontSize` ligados a variável.
 
@@ -128,7 +128,19 @@ Mexer no token, não no nó.
 
 **Raio (2)** [CORNER_RADIUS]
 `raio/0` 0 · `raio/completo` 999
-Linguagem visual é de canto reto. `raio/completo` só em pill (Selo, ponto do Selo).
+
+A linguagem visual é de **canto reto em tudo**. Varredura nó por nó em 2026-12-02 (Botão,
+Selo, Card, Card de Máquina, Card de Produto, Header, Rodapé): todo contêiner usa `raio/0`
+— **inclusive o do Selo, que não é pill.**
+
+`raio/completo` está ligado a um único nó: o "Ponto" de 7×7 do Selo, que é uma **ELLIPSE**.
+Corner radius não tem efeito em elipse, então hoje `raio/completo` não produz nenhum
+resultado visual no arquivo. Fica como porta de entrada para um pill futuro; se nada passar
+a usá-lo, é candidato a remoção.
+
+> Correção: até 2026-12-02 esta linha dizia que `raio/completo` valia para o contêiner do
+> Selo. Era afirmação não verificada e induzia a erro — quem implementasse arredondaria um
+> componente que é reto.
 
 **Tamanho (5)** [WIDTH_HEIGHT]
 `largura/conteudo` 1200 · `largura/conteudo-mobile` 343 · `largura/texto` 680 ·
@@ -154,7 +166,11 @@ Onde está aplicada: no nó "Foto da máquina" das 4 **instâncias** da Home, n�
 componente (no master os dois estilos estão definidos mas não aplicados). **A sombra é do
 recorte da máquina, nunca do bloco de cor.**
 
-## 6. Componentes (15: 4 conjuntos + 3 avulsos + 8 ícones)
+## 6. Componentes (18: 5 conjuntos + 5 avulsos + 8 ícones)
+
+Conjuntos: Botão, Selo, Card, Card de Máquina, Card de Máquina · Compacto.
+Avulsos: Card de Produto, Header, Rodapé, Header · Mobile, Rodapé · Mobile.
+Os três componentes de mobile estão descritos na seção 8.
 
 ### Botão — COMPONENT_SET `25:20`, 9 variantes
 
@@ -165,6 +181,10 @@ recorte da máquina, nunca do bloco de cor.**
 Primário = amarelo, **só uma vez por seção**. Secundário = outline, apoio.
 WhatsApp = azul, exclusivo do contato. Altura mínima 44px via `alvo/minimo`.
 Em código: `<Button variant="primario|secundario|whatsapp">`.
+
+**Regra do botão de e-mail (decisão do cliente, 2026-12-02): e-mail é SEMPRE Secundário**,
+nos dois breakpoints e em qualquer seção. O amarelo/Primário fica reservado ao CTA do Hero.
+Aplicado em Contato e Rodapé, desktop e mobile.
 
 ### Selo — COMPONENT_SET `25:32`, 3 variantes
 
@@ -256,7 +276,7 @@ Sem estilos de pintura (0) e sem estilos de grade (0): cor vem de variável, gra
 | Sobre    | FRAME    | 1440×726  | 880  | Editorial · Fatos                                                              |
 | A Linha  | FRAME    | 1440×2544 | 1606 | Cabeçalho + 4 instâncias                                                       |
 | Produtos | FRAME    | 1440×782  | 4150 | Cabeçalho · Grade (4 col)                                                      |
-| Contato  | FRAME    | 1440×736  | 4932 | Régua · CONTATO · "Fale com quem fabrica" · texto · Canais · FORTALEZA · CEARÁ |
+| Contato  | FRAME    | 1440×736  | 4932 | Régua · CONTATO · "Fale com quem fabrica" · texto · Canais (e-mail Secundário + WhatsApp) · FORTALEZA · CEARÁ |
 | Rodapé   | INSTANCE | 1440×358  | 5668 | Topo · Divisor · Legal                                                         |
 
 **A Linha — as 4 instâncias:**
@@ -310,7 +330,7 @@ recriá-los só repetiria a armadilha.
 | Sobre | 1174 | Editorial deixa de ser 2 colunas e empilha (Título+Selo, depois Texto). Fatos deixa de ser 3 colunas e vira lista vertical, gap `espaco/6`. Corpo/Grande mantido no 1º parágrafo. |
 | A Linha | 2740 | 4 instâncias do Compacto, alternância igual ao desktop (01 Azul/Esq · 02 Tinta/Dir · 03 Azul/Esq · 04 Tinta/Dir). Alturas 499/537/526/472 (card hug). Fotos do desktop, `scaleMode FIT`, Sombra/Máquina no slot, "Instrução" oculta. |
 | Produtos | 1476 | Grade 4 → **1 coluna**, gap `espaco/5`, cards 343×246. Fundo da seção vai para `cor/fundo/base`. |
-| Contato | 620 | Título Display/XL → **Display/L**. 2 botões empilhados em largura total. |
+| Contato | 620 | Título Display/XL → **Display/L**. 2 botões empilhados em largura total: e-mail Secundário (outline) + WhatsApp. |
 | Rodapé | 555 | Topo deixa de ser 3 colunas e empilha (Marca, Navegação, Contato), gap `espaco/6`. Botões em largura total. |
 
 ### Decisões de mobile com motivo
@@ -342,12 +362,15 @@ Swatches de Produtos continuam placeholder explícito no mobile. Nenhuma imagem 
    código, senão fica conteúdo órfão.
 2. **Swatches de Produtos:** placeholder até chegarem as fotos macro reais do cliente.
    Bloqueio de publicação, não polimento.
-3. **Divergência no desktop, não resolvida:** a descrição do componente Rodapé diz que o botão
-   de e-mail usa **Secundário**, mas a seção Contato do desktop usa **Primário** (o rodapé em si
-   usa Secundário). Ou a descrição está velha ou a seção está. O mobile espelhou a tela, não a
-   descrição. Precisa de decisão.
-4. **Produtos card-sobre-fundo-da-mesma-cor no desktop:** corrigido só no mobile (item 8).
-   Vale decidir se o desktop recebe o mesmo ajuste quando descongelar.
+3. ~~Divergência do botão de e-mail.~~ **RESOLVIDA em 2026-12-02.** A seção Contato do desktop
+   usava Primário enquanto o Rodapé e a descrição do componente usavam Secundário. Decisão do
+   cliente: **e-mail é sempre Secundário** (ver regra na seção 6, Botão). Corrigido nas duas
+   telas — instância `53:135` no desktop e `67:393` no mobile. O desktop foi destravado só para
+   esta mudança, a pedido do cliente; o resto do 1440 segue congelado.
+4. ~~Produtos card-sobre-fundo-da-mesma-cor no desktop.~~ **DECIDIDA em 2026-12-02:** o ajuste
+   de fundo (`cor/fundo/superficie` → `cor/fundo/base`) **fica só no mobile**. No desktop, em 4
+   colunas, card e fundo da mesma cor passam, e o 1440 não muda. Não "corrigir" o desktop depois
+   achando que é esquecimento — é decisão.
 5. **Artefato de captura, não defeito:** em alguns screenshots o texto em Space Grotesk aparece
    acinzentado. O nó foi conferido — fill `#F2F4F7` ligado a `cor/texto/primario`, opacity 1, sem
    efeito, ancestrais todos em opacity 1, idêntico ao nó equivalente do desktop. É rasterização
