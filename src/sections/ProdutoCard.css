@@ -15,30 +15,14 @@
 }
 
 /*
- * Swatch placeholder — BLOQUEIO DE PUBLICAÇÃO (regra da Vitral, confirmada no
- * handoff): hachura + borda tracejada, NUNCA textura gerada por IA ou foto de
- * banco. Troca para a macro real do material só quando o cliente enviar.
+ * Swatch — foto do material (gerada por IA, provisória; ver content/produtos.ts).
  */
 .produto-card__amostra {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
-  background-color: var(--cor-fundo-superficie-alta);
-  /* hachura diagonal — equivale a --cor-borda-forte (#3a4857) a 55% de opacidade */
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(58, 72, 87, 0.55) 0,
-    rgba(58, 72, 87, 0.55) 2px,
-    transparent 2px,
-    transparent 10px
-  );
-  border: 1px dashed var(--cor-borda-forte);
-  overflow: hidden;
-}
-
-.produto-card__amostra-legenda {
-  color: var(--cor-texto-suave);
-  text-transform: uppercase;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda-padrao);
 }
 
 .produto-card__titulo {

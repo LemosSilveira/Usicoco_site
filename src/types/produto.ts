@@ -10,4 +10,8 @@ export interface Produto {
   etapa: number
   /** Sem o prefixo "Saída da etapa 0X.": isso é rótulo próprio no card, derivado de `etapa` */
   descricao: string
+  /** URL resolvida pelo Vite (import do .webp em src/assets/fotos) */
+  imagem: string
+  /** Texto alternativo descritivo — obrigatório por acessibilidade */
+  imagemAlt: string
 }

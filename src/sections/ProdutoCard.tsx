@@ -9,18 +9,20 @@ export interface ProdutoCardProps {
 /**
  * Card de um produto — COMPONENT 30:2 do Figma.
  *
- * O swatch de 48x48 é placeholder explícito (hachura + borda tracejada) até
- * chegar a foto macro real do material, enviada pelo cliente. Bloqueio de
- * publicação, não detalhe de polimento — nunca trocar por imagem gerada por
- * IA ou de banco.
+ * O swatch de 48x48 usa foto gerada por IA (decisão explícita do cliente em
+ * 2026-12-02, contra a recomendação da Vitral — ver content/produtos.ts).
+ * Provisório até o cliente enviar a macro real do material.
  */
 export function ProdutoCard({ produto }: ProdutoCardProps) {
   return (
     <article className="produto-card">
-      <div className="produto-card__amostra" aria-hidden="true" />
-      <p className="produto-card__amostra-legenda tipo-label-mono-pequeno">
-        Placeholder · foto do material
-      </p>
+      <img
+        className="produto-card__amostra"
+        src={produto.imagem}
+        alt={produto.imagemAlt}
+        loading="lazy"
+        decoding="async"
+      />
 
       <h3 className="produto-card__titulo tipo-h3">{produto.nome}</h3>
 
