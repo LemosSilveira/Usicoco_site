@@ -26,22 +26,50 @@ export const site = {
   logo: logoBranco,
   tagline: 'Máquinas para o beneficiamento da fibra e do pó de coco',
 
+  /*
+   * Copy real do Figma (frame Home 35:3), não mais placeholder.
+   * Sem quebra de linha manual: o `\n` fixo do desktop quebrava em lugar
+   * errado no mobile — o texto reflui sozinho nos dois breakpoints.
+   */
   hero: {
-    titulo: 'Equipamentos para transformar a casca do coco em valor',
+    eyebrow: 'Máquinas para processamento de casca de coco',
+    titulo: 'Da casca ao fardo, numa linha só',
     subtitulo:
-      'Projetamos e fabricamos máquinas para todas as etapas do beneficiamento do coco — do desfibramento à prensagem — com foco em rendimento, robustez e manutenção simples.',
+      'A USICOCO fabrica as quatro máquinas que transformam a casca de coco seco em pó, fibra e fardo prensado. Tecnologia de ponta para extrair o máximo valor de um resíduo.',
     // Aponta para a Linha (as máquinas), não para Produtos (as saídas do
-    // processo): é a máquina que o comprador B2B vem buscar. Decisão do
-    // cliente em 01/12/2026.
-    ctaPrimario: { label: 'Ver as máquinas', href: '#linha' },
+    // processo): é a máquina que o comprador B2B vem buscar.
+    ctaPrimario: { label: 'Ver a linha', href: '#linha' },
     ctaSecundario: { label: 'Falar com a Usicoco', href: '#contato' },
+    prova: ['4 máquinas', 'Linha sequencial', 'Fardos de ~90 kg'],
   },
 
   sobre: {
-    titulo: 'Sobre a Usicoco',
+    eyebrow: 'Sobre a Usicoco',
+    titulo: 'Especializados em uma coisa só',
+    selo: 'Quatro produtos de um resíduo',
     paragrafos: [
-      'A Usicoco desenvolve e fabrica equipamentos para o beneficiamento da casca do coco, atendendo produtores e indústrias que querem aproveitar integralmente a matéria-prima.',
-      'Nossa linha cobre o processo completo: desfibramento, classificação da fibra, peneiramento do pó e prensagem para transporte — máquinas pensadas para operar em regime contínuo com manutenção acessível.',
+      'A USICOCO é especializada na fabricação de máquinas de ponta para processamento de cascas de coco. Com tecnologia avançada e inovação constante, nossas máquinas são projetadas para extrair o máximo valor das cascas de coco, transformando-as em produtos úteis e sustentáveis.',
+      'Atendemos usinas de beneficiamento de coco, produtores agrícolas e a indústria de substrato e fibra. Fabricação em Fortaleza, Ceará.',
+    ],
+    fatos: [
+      {
+        id: 'linha-completa',
+        titulo: 'Linha completa',
+        descricao:
+          'Quatro máquinas que cobrem o processo do início ao fim, do desfibramento ao enfardamento.',
+      },
+      {
+        id: 'processo-sequencial',
+        titulo: 'Processo sequencial',
+        descricao:
+          'Cada máquina recebe o material da anterior e entrega a matéria-prima pronta para a seguinte.',
+      },
+      {
+        id: 'quatro-produtos',
+        titulo: 'Quatro produtos',
+        descricao:
+          'Pó da casca de coco, fibra de coco, pó peneirado e fardos de aproximadamente 90 kg.',
+      },
     ],
   },
 

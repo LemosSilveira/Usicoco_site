@@ -4,3 +4,6 @@ package-lock.json
 src/assets
 public
 .maestri
+
+# Documentação mantida pela Vitral — formatar aqui só gera ruído no diff dela
+docs

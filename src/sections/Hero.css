@@ -1,0 +1,140 @@
+/*
+ * Hero — frame 36:35 do Figma, 1440x800.
+ * Conteúdo à esquerda (respiro de 80px) + bloco visual de 640px à direita.
+ *
+ * O bloco visual é azul-profundo, NUNCA azul puro: as máquinas são pintadas
+ * num azul médio (~#2176bd) e o recorte se dissolveria no bloco.
+ */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 640px;
+  align-items: center;
+  gap: var(--espaco-8);
+  min-height: 800px;
+  padding-left: var(--respiro-lateral);
+}
+
+.hero__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-5);
+  max-width: 672px;
+}
+
+.hero__eyebrow {
+  color: var(--cor-marca-amarelo);
+  text-transform: uppercase;
+}
+
+.hero__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.hero__subtitulo {
+  max-width: var(--largura-texto);
+  color: var(--cor-texto-secundario);
+}
+
+.hero__acoes {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: center;
+  padding-top: var(--espaco-3);
+}
+
+/* ---- Régua de prova ---- */
+
+.hero__prova {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-5);
+  margin: 0;
+  padding-top: var(--espaco-5);
+  color: var(--cor-texto-suave);
+}
+
+.hero__prova-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-5);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* separador de 1x14 entre os itens, nunca antes do primeiro */
+.hero__prova-item + .hero__prova-item::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: var(--cor-borda-forte);
+}
+
+/* ---- Bloco visual ---- */
+
+.hero__visual {
+  position: relative;
+  align-self: stretch;
+  background: var(--cor-marca-azul-profundo);
+}
+
+/* A foto sangra 150px para fora do bloco, para a esquerda.
+ * A sombra é do recorte da máquina, nunca do bloco de cor. */
+.hero__foto {
+  position: absolute;
+  top: 100px;
+  left: -150px;
+  width: 523px;
+  height: 640px;
+  object-fit: contain;
+  filter: drop-shadow(var(--sombra-maquina));
+}
+
+/*
+ * FALLBACK MOBILE — a spec de 375 já existe (handoff seção 8) mas ainda não
+ * foi implementada. Isto só impede a página de quebrar nas larguras menores.
+ */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-8);
+    min-height: 0;
+    padding: var(--espaco-11) 0 0;
+  }
+
+  .hero__conteudo {
+    padding-inline: var(--espaco-5);
+    max-width: none;
+  }
+
+  .hero__visual {
+    height: 360px;
+    overflow: hidden;
+  }
+
+  .hero__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--espaco-5);
+  }
+
+  .hero__acoes {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+  }
+
+  .hero__prova {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-2);
+  }
+
+  .hero__prova-item + .hero__prova-item::before {
+    display: none;
+  }
+}

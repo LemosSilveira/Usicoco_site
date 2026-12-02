@@ -1,0 +1,107 @@
+/*
+ * Sobre — frame 43:37 do Figma, 1440x726.
+ * Editorial em 2 colunas (título+selo | texto) e, abaixo, 3 Fatos.
+ */
+
+.sobre {
+  padding-block: var(--espaco-13);
+}
+
+.sobre__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-11);
+}
+
+/* ---- Editorial ---- */
+
+.sobre__editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-9);
+  align-items: start;
+}
+
+.sobre__titulo-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+}
+
+/* O eyebrow do Sobre é azul; o do Hero é amarelo. Está assim no Figma. */
+.sobre__eyebrow {
+  color: var(--cor-texto-link);
+  text-transform: uppercase;
+}
+
+.sobre__titulo {
+  color: var(--cor-texto-primario);
+}
+
+.sobre__selo {
+  margin-top: var(--espaco-3);
+}
+
+.sobre__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.sobre__paragrafo {
+  max-width: var(--largura-texto);
+  color: var(--cor-texto-secundario);
+}
+
+/* o segundo parágrafo é de apoio: menor e mais suave */
+.sobre__paragrafo--apoio {
+  color: var(--cor-texto-suave);
+}
+
+/* ---- Fatos ---- */
+
+.sobre__fatos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-7);
+  margin: 0;
+}
+
+.sobre__fato {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding-top: var(--espaco-4);
+  border-top: 2px solid var(--cor-borda-padrao);
+}
+
+.sobre__fato-titulo {
+  color: var(--cor-marca-amarelo);
+  text-transform: uppercase;
+}
+
+.sobre__fato-descricao {
+  color: var(--cor-texto-secundario);
+}
+
+/* FALLBACK MOBILE — ver nota em Hero.css */
+@media (max-width: 1023px) {
+  .sobre {
+    padding-block: var(--espaco-11);
+  }
+
+  .sobre__corpo {
+    gap: var(--espaco-8);
+  }
+
+  .sobre__editorial {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-6);
+  }
+
+  .sobre__fatos {
+    grid-template-columns: 1fr;
+    gap: var(--espaco-6);
+  }
+}
